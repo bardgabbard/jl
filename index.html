@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coming Soon</title>
+  <meta name="description" content="We’re building something great. Launching soon." />
+
+  <!-- Social preview (optional but nice) -->
+  <meta property="og:title" content="Coming Soon" />
+  <meta property="og:description" content="We’re building something great. Launching soon." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#060a12;
+      --bg1:#0b1220;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.14);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+
+      --accent1:#7c3aed; /* violet */
+      --accent2:#22d3ee; /* cyan */
+      --accent3:#34d399; /* green */
+
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 900px at 20% 15%, rgba(124,58,237,.30), transparent 55%),
+        radial-gradient(900px 700px at 85% 25%, rgba(34,211,238,.22), transparent 50%),
+        radial-gradient(800px 700px at 65% 90%, rgba(52,211,153,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated glow */
+    .glow{
+      position:fixed;
+      inset:-40vmax;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(124,58,237,.25), transparent 40%),
+        radial-gradient(circle at 70% 40%, rgba(34,211,238,.20), transparent 42%),
+        radial-gradient(circle at 55% 75%, rgba(52,211,153,.16), transparent 45%);
+      filter: blur(50px);
+      opacity: .9;
+      animation: drift 14s ease-in-out infinite alternate;
+      pointer-events:none;
+      z-index:0;
+    }
+    @keyframes drift{
+      from{ transform: translate3d(-2%, -1%, 0) scale(1); }
+      to  { transform: translate3d( 2%,  1%, 0) scale(1.05); }
+    }
+
+    /* Layout */
+    .wrap{
+      position:relative;
+      z-index:1;
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      padding: 26px clamp(18px, 4vw, 48px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+      user-select:none;
+    }
+
+    .mark{
+      width:42px;height:42px;
+      border-radius:14px;
+      background:
+        radial-gradient(14px 14px at 25% 30%, rgba(255,255,255,.65), transparent 60%),
+        linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,211,238,.8));
+      box-shadow: 0 10px 30px rgba(124,58,237,.25);
+      border: 1px solid rgba(255,255,255,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-60%;
+      background: radial-gradient(circle at 40% 40%, rgba(255,255,255,.35), transparent 45%);
+      transform: rotate(18deg);
+    }
+
+    .brand strong{
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .brand span{
+      display:block;
+      font-size:12px;
+      color: var(--muted);
+      margin-top:2px;
+      letter-spacing:.25px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent1));
+      box-shadow: 0 0 0 4px rgba(34,211,238,.12);
+    }
+
+    main{
+      flex:1;
+      display:grid;
+      place-items:center;
+      padding: 24px clamp(18px, 4vw, 48px) 54px;
+    }
+
+    .card{
+      width: min(980px, 100%);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Decorative grid overlay */
+    .card:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 20% 15%, rgba(0,0,0,.55), transparent 55%);
+      opacity:.5;
+      pointer-events:none;
+    }
+
+    /* Accent corner glow */
+    .card:after{
+      content:"";
+      position:absolute;
+      width: 520px; height: 520px;
+      right: -240px; top: -260px;
+      background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.35), transparent 55%),
+                  radial-gradient(circle at 70% 65%, rgba(124,58,237,.38), transparent 58%);
+      filter: blur(10px);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .inner{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 26px;
+      padding: 38px;
+    }
+
+    @media (max-width: 860px){
+      .inner{ grid-template-columns: 1fr; padding: 28px; }
+    }
+
+    h1{
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.02;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text{
+      background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.72) 35%, rgba(34,211,238,.95) 65%, rgba(124,58,237,.95));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub{
+      margin: 0 0 22px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 12px;
+      align-items:center;
+      margin-top: 12px;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 600;
+      letter-spacing: .2px;
+      cursor: pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.085); }
+    .btn:active{ transform: translateY(0); }
+
+    .btn.primary{
+      border-color: rgba(34,211,238,.35);
+      background: linear-gradient(135deg, rgba(34,211,238,.24), rgba(124,58,237,.22));
+      box-shadow: 0 10px 24px rgba(34,211,238,.10);
+    }
+
+    .icon{
+      width: 18px; height: 18px;
+      display:inline-block;
+    }
+
+    /* Right panel */
+    .panel{
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+
+    .stat{
+      display:flex;
+      align-items:flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .badge{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(34,211,238,.18));
+      display:grid; place-items:center;
+      flex: 0 0 auto;
+    }
+
+    .stat h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .stat p{
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.12);
+      margin: 4px 0;
+    }
+
+    footer{
+      padding: 0 clamp(18px, 4vw, 48px) 22px;
+      color: rgba(234,240,255,.55);
+      font-size: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+
+    .link{
+      color: rgba(234,240,255,.70);
+      text-decoration:none;
+      border-bottom: 1px dashed rgba(234,240,255,.25);
+    }
+    .link:hover{ color: rgba(234,240,255,.90); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .glow{ animation:none; }
+      .btn{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Home">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <strong>Your Brand</strong>
+          <span>Launching soon</span>
+        </div>
+      </a>
+
+      <div class="pill" title="Status">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Under construction • Coming soon</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" role="region" aria-label="Coming soon panel">
+        <div class="inner">
+          <div>
+            <h1>
+              Something <span class="gradient-text">beautiful</span><br/>
+              is on the way.
+            </h1>
+            <p class="sub">
+              This domain is live and secured. We’re putting the finishing touches on a new site.
+              Check back soon — it won’t be long.
+            </p>
+
+            <div class="actions">
+              <!-- Replace the href below with your email or contact URL -->
+              <a class="btn primary" href="mailto:hello@yourdomain.com">
+                <!-- Mail icon -->
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M6.5 7.5 12 12l5.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Contact
+              </a>
+
+              <!-- Replace with your social link or remove -->
+              <a class="btn" href="#" onclick="alert('Add your link here!'); return false;">
+                <!-- Sparkle icon -->
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2l1.2 5.3L18 9l-4.8 1.7L12 16l-1.2-5.3L6 9l4.8-1.7L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M19 14l.7 3.1L22 18l-2.3.9L19 22l-.7-3.1L16 18l2.3-.9L19 14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+                Follow updates
+              </a>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Details">
+            <div class="stat">
+              <div class="badge" aria-hidden="true">
+                <!-- Shield icon -->
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3 19 6v6c0 5-3.2 8.6-7 9-3.8-.4-7-4-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M9 12.5 11 14.5 15.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Secure + fast</h3>
+                <p>Static hosting with HTTPS support and global caching.</p>
+              </div>
+            </div>
+
+            <div class="stat">
+              <div class="badge" aria-hidden="true">
+                <!-- Layout icon -->
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11A2 2 0 0 1 19.5 6.5v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11Z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M4.5 10h15" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10 19.5V10" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Single-page landing</h3>
+                <p>Perfect placeholder while you build the full site.</p>
+              </div>
+            </div>
+
+            <div class="divider" role="separator"></div>
+
+            <div class="stat">
+              <div class="badge" aria-hidden="true">
+                <!-- Rocket icon -->
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 4c3.5 1 6 4.2 6 8.5 0 2.1-.6 4-1.7 5.5L12 12l2-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M12 12 6 18.3C4.5 17.3 3.7 15.8 3.7 14c0-2.4 1.4-4.6 3.6-5.7L12 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M12 12l-1.5 6.3c1.9.3 3.8-.1 5.4-1.1L12 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M9.2 14.8 7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Swap in your branding</h3>
+                <p>Edit “Your Brand” and the email address in seconds.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="y"></span> Your Brand. All rights reserved.</div>
+      <div>
+        <a class="link" href="#" onclick="alert('Add a privacy link if needed.'); return false;">Privacy</a>
+        &nbsp;•&nbsp;
+        <a class="link" href="#" onclick="alert('Add a terms link if needed.'); return false;">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
